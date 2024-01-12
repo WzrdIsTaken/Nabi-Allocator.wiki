@@ -23,7 +23,7 @@ After these steps, your first `HeapZone` should look something like `HeapZone<De
 
 The second and final step is to set the `HeapZone` as the active zone. You can do this with the `NA_SET_HEAP_ZONE_SCOPE` macro. This macro takes in two arguments, a `HeapZone` and a `memory_tag`. We won't worry about memory tagging yet, so you can just use the `c_NullMemoryTag` constant like so `NA_SET_HEAP_ZONE_SCOPE(&heapZone, c_NullMemoryTag);`.
 
-And there you have it! That's all you need to do to setup NabiAllocator. For even more brevity you can combine these two lines into one with the `NA_MAKE_HEAP_ZONE_AND_SET_SCOPE` macro like follows: `NA_MAKE_HEAP_ZONE_AND_SET_SCOPE(HeapZone<[allocator type]>, [zone parent], [zone size], [zone debug name], [memory tag]);`.
+And there you have it! That's all you need to do to setup NabiAllocator. For even more brevity you can combine these two lines into one with the `NA_MAKE_HEAP_ZONE_AND_SET_SCOPE` macro like so: `NA_MAKE_HEAP_ZONE_AND_SET_SCOPE(HeapZone<[allocator type]>, [zone parent], [zone size], [zone debug name], [memory tag]);`.
 
 Now as long as `NA_OVERRIDE_NEW_DELETE` is defined all heap allocations will be automatically routed through the top `HeapZone`. Otherwise you can directly call `HeapZone::Allocate`.
 

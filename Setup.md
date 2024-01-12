@@ -21,15 +21,17 @@ To initialize NabiAllocator, first create a `HeapZone`. For this to be global, d
 
 After these steps, your first `HeapZone` should look something like `HeapZone<DefaultFreeListAllocator> heapZone = { HeapZoneBase::c_NoParent, 1_GB, "MyHeapZone" };`!
 
-The second and final step is to set the `HeapZone` as the active zone. You can do this with the `NA_SET_HEAP_ZONE_SCOPE` macro. This macro takes in two arguments, a `HeapZone` and a `memory_tag`. If you only want to set the zone or tag, you can use the `c_SameZone` or `c_SameTag` constant. We won't worry about memory tagging yet, so your macro call should just be `NA_SET_HEAP_ZONE_SCOPE(&heapZone, c_SameTag);`.
+The second and final step is to set the `HeapZone` as the active zone. You can do this with the `NA_SET_HEAP_ZONE_SCOPE` macro. This macro takes in two arguments, a `HeapZone` and a `memory_tag`. We won't worry about memory tagging yet, so you can just use the `c_NullMemoryTag` constant like so `NA_SET_HEAP_ZONE_SCOPE(&heapZone, c_NullMemoryTag);`.
 
-And there you have it! That's all you need to do to setup NabiAllocator. For even more brevity you can combine these two lines into one with the `NA_MAKE_HEAP_ZONE_AND_SET_SCOPE` macro like follows: `NA_MAKE_HEAP_ZONE_AND_SET_SCOPE(HeapZone<[allocator type]>, [zone parent (2)], [zone size (3)], [zone debug name (4)], [memory tag]);`.
+And there you have it! That's all you need to do to setup NabiAllocator. For even more brevity you can combine these two lines into one with the `NA_MAKE_HEAP_ZONE_AND_SET_SCOPE` macro like follows: `NA_MAKE_HEAP_ZONE_AND_SET_SCOPE(HeapZone<[allocator type]>, [zone parent], [zone size], [zone debug name], [memory tag]);`.
 
 Now as long as `NA_OVERRIDE_NEW_DELETE` is defined all heap allocations will be automatically routed through the top `HeapZone`. Otherwise you can directly call `HeapZone::Allocate`.
 
-# Memory Tagging
+# More Information
+For more information about NabiAllocator check out the Documentation. Some pages I recommend are:
+* Understanding HeapZoneScope [TODO LINK]
+* Memory Tagging [TODO LINK]
 
-# Examples
 For examples of NabiAllocator in use, see the [FullWorkflow.cpp](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Src/Workflows/FullWorkflow.cpp) file.
 
 

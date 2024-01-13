@@ -4,7 +4,7 @@ Much of NabiAllocator's functionality can be toggled on and off via the defines 
 ## NA_OVERRIDE_NEW_DELETE 
 Routes `new` and `delete` calls through NabiAllocator's `MemoryCommand`.
 ## NA_DEBUG 
-Enables asserts and logging.
+Enables asserts and logging. If you want to override NabiAllocator's assert and logging macros, see the Debug section below.
 ## NA_DEFINE_SHORT_NAMESPACE 
 Defines the namespace alias `na` so you don't have to write out `nabi_allocator` every time.
 ## NA_MALLOC_IF_OUT_OF_MEMORY 

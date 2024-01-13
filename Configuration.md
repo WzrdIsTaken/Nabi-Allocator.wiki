@@ -4,7 +4,7 @@ Much of NabiAllocator's functionality can be toggled on and off via the defines 
 ## NA_OVERRIDE_NEW_DELETE 
 Routes `new` and `delete` calls through NabiAllocator's `MemoryCommand`.
 ## NA_DEBUG 
-Enables asserts and logging. If you want to override NabiAllocator's assert and logging macros, see the Debug section below.
+Enables asserts and logging. If you want to override NabiAllocator's assert and logging macros, see the Debug section [below](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#debug).
 ## NA_DEFINE_SHORT_NAMESPACE 
 Defines the namespace alias `na` so you don't have to write out `nabi_allocator` every time.
 ## NA_MALLOC_IF_OUT_OF_MEMORY 
@@ -27,7 +27,7 @@ Run the workflow tests. Note: tests are implemented with GoogleTest.
 If `NA_BENCHMARKS` is defined, how many times to run each benchmark.
 
 # Debug
-To change the NabiAllocator's asserts and logging, you can override the `NA_ASSERT` and `NA_LOG` macros. If you just want to toggle them off, comment out `NA_DEBUG` (described above).
+To change the NabiAllocator's asserts and logging, you can override the `NA_ASSERT` and `NA_LOG` macros. If you just want to toggle them off, comment out `NA_DEBUG` (described [above](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_debug)).
 1. Find [`DebugUtils.h`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Utils/Inc/DebugUtils.h).
 2. To override the asserts, change the `NA_ASSERT`, `NA_ASSERT_DEFAULT` and `NA_ASSERT_FAIL` macros.
 3. To override logging, change the `NA_LOG` macro.

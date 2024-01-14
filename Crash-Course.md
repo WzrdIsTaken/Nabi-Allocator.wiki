@@ -1,6 +1,8 @@
 This document serves as a crash course for all the memory related functionality NabiAllocator offers. Basically, everything inside the [`Memory`](https://github.com/WzrdIsTaken/Nabi-Allocator/tree/main/NabiAllocator/NabiAllocator/Memory) folder.
 
-_Note: Aside from this document, there is also inline documentation in the code as well as a description of the contents of each file at the top of the `.h`._
+_Notes:_
+* _Aside from this document, there is also inline documentation in the code as well as a description of the contents of each file at the top of its `.h`._
+* _In the following code snippets the `nabi_allocator` or `na` namespace has been omitted for brevity._
 
 # MemoryCommand
 The memory command is the centre point for NabiAllocator's functionality and allows its different functionality to work together. It is a singleton and can be accessed through `MemoryCommand::Instance`.
@@ -16,6 +18,8 @@ For example: <br>
 
 # HeapZone
 Another name for the `HeapZone` would be a memory arena. `HeapZones` own blocks of memory allocated on the heap, and are templated with an allocator which manages how that memory is used. You can have multiple heap zones in a project, and even have heap zones within heap zones! `HeapZones` can be make thread safe via the [`NA_THREAD_SAFE_HEAP_ZONE`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_thread_safe_heap_zone) define.
+
+If you call `HeapZone::Allocate` directly, you'll notice it takes in an `AllocationInfo` struct. This struct contains the size of the requested allocation, and if [`NA_MEMORY_TAGGING`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_memory_tagging) is defined its memory tag. In order to avoid errors when NA_MEMORY_TAGGING is defined on and off, you can use the handy `NA_MAKE_ALLOCATION_INFO` macro. 
 
 # HeapZoneScope
 `HeapZoneScopes` are used to swap between `HeapZones` or change the memory tag. They use RAII, so when a `HeapZoneScope` goes out of scope then it falls back to the previous scope. You can think of it like a stack (because, well, it is!). The `MemoryCommand` manages this stack and uses it to determine which zone to allocate to.
@@ -35,6 +39,8 @@ All of these functions take the `HeapZoneInfo` struct, which contains the start 
 * `Free` takes in the pointer to the memory to free. Note: If the free request comes through the `MemoryCommand` then the pointer will always be valid.
 * `Reset` only takes in the `HeapZoneInfo`. It should reset the allocator and heapzone to its default state.
 * `IterateThroughHeapZone` should return a `std::deque<AllocatorBlockInfo>` of all of the blocks of memory (allocated or free) in the heap zone.
+
+To test and benchmark your allocator, you can hook into the tests defined in [`AllocatorDefaultTests.cpp`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Inc/Blueprints/AllocatorDefaultTests.h) and [`AllocatorDefaultBenchmarks.cpp`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Inc/Blueprints/AllocatorDefaultBenchmarks.h). An example of there use can be seen in [`FreeListAllocatorTests.cpp`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Src/Fixtures/FreeListAllocatorTests.cpp).
 
 ## FreeListAllocator
 A free list allocator works my maintaining a linked list of all of the free blocks of memory in an arena. When an allocation request comes in, the list is traversed to find a free block of suitable size. I found [this](https://www.youtube.com/watch?v=UTii4dyhR5c) video particularly helpful for understanding how they work.
@@ -56,9 +62,30 @@ In NabiAllocator, the `StackAllocator` has a memory layout like so:
 * `Payload -> Padding -> BlockPadding Struct -> BlockHeader Struct`
 
 # Memory Tagging
+Memory tagging is a technique where additional information is packed with each allocation. It can be used, for example, to label memory with where its been allocated from and thus create a memory usage graph. In NabiAllocator, memory tagging can be enabled with the [`NA_MEMORY_TAGGING`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_memory_tagging) define.
+
+Memory tags in NabiAllocator are by default a `u32` (unsigned 32 bit integer). This integer has been typedef'ed to `memoryTag` and is defined in [`MemoryConstants.h`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Memory/Inc/MemoryConstants.h). The current memory tag can be set with `NA_SET_HEAP_ZONE_SCOPE`.
+
+```cpp
+enum class MemoryTag : memoryTag
+{
+	TagOne     = 1u << 1u,
+	TagTwo     = 1u << 2u, 
+	All        = ~0u,
+
+        ENUM_COUNT = 3u
+};
+
+// Assumes a HeapZone has already been created
+NA_SET_HEAP_ZONE_SCOPE(c_SameZone, type_utils::ToUnderlying(MemoryTag::TagOne)); 
+
+```
+
+You can iterate through a _HeapZone_ and retrieve the memory tag information like so:
+
+**TODO: IDEA: HAVE A GetAllocationInfo function on the allocatorbase which for any pointer returns it as an allocationinfo. should just be able to use IterateThroughHeapZoneHelper somehow? just leave a comment next to the function call like 'since adding this functiaonltuy on [date], this function probs itself the bested named.. ;p (i cba to rename it though)
+
+WRITE TEST FOR THIS (default allocator tests?) AND MAKE SURE THE CHANGE IS MIRRORS IN THE SINGLE HEADER
 
 
-
-rememeber to order these pages
-
-remember to mention there is lots of inline documentation in the form of comments
+THEN we can write the code snippit for this with an example of iterating through the zone AND of getting the info for an indivudal acction**

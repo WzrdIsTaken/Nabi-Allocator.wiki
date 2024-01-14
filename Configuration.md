@@ -16,7 +16,7 @@ Adds a mutex/lock in `HeapZone::Allocate` and `HeapZone::Free`.
 ## NA_TRACK_ALLOCATIONS 
 Memory allocators will track the count and total size of active and all time allocated objects. You can get this information with `AllocatorBase::GetStats`.
 ## NA_MEMORY_TAGGING 
-Adds metadata to all blocks. Note: this increases the size of each blocks by `sizeof(nabi_allocator::memoryTag)` (defined in [`MemoryConstants.h`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Memory/Inc/MemoryConstants.h)).
+Adds metadata to all blocks. Note: this increases the size of each block by `sizeof(nabi_allocator::memoryTag)` (defined in [`MemoryConstants.h`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Memory/Inc/MemoryConstants.h)).
 ## NA_TESTS 
 Run the unit tests. Note: tests are implemented with GoogleTest. 
 ## NA_BENCHMARKS 

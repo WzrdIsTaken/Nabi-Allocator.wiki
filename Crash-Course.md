@@ -96,4 +96,4 @@ delete i;
 delete j;
 ```
 
-Instead of passing in `std::nullopt` to `IterateThroughHeapZone`, you can pass in a `std::function<bool(AllocatorBlockInfo const&)>` which will be called on each block. This is how, for example, the `GetFullMemoryUsage` function works - you can see a good example of this in the [`AllocatorMemoryTagTest`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/bae2d45a557a6a5b0338ca409f79c4d23f5d98f3/NabiAllocator/NabiAllocator/Tests/Inl/Blueprints/AllocatorDefaultTests.inl#L114).
+Instead of passing in `std::nullopt` to `IterateThroughHeapZone`, you can pass in a `std::function<bool(AllocatorBlockInfo const&)>` which will be called on each block. This is how, for example, the [`GetFullMemoryUsage`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/bae2d45a557a6a5b0338ca409f79c4d23f5d98f3/NabiAllocator/NabiAllocator/Memory/Src/Allocators/AllocatorUtils.cpp#L75) function works - you can see a good example of this in the [`AllocatorMemoryTagTest`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/bae2d45a557a6a5b0338ca409f79c4d23f5d98f3/NabiAllocator/NabiAllocator/Tests/Inl/Blueprints/AllocatorDefaultTests.inl#L114).

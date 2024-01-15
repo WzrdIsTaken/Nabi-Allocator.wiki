@@ -22,7 +22,7 @@ int* j = reinterpret_cast<int*>(MemoryCommand::Instance().GetUnmanagedHeap().All
 ```
 
 # HeapZone
-Another name for the `HeapZone` would be a memory arena. `HeapZones` own blocks of memory allocated on the heap, and are templated with an allocator which manages how that memory is used. You can have multiple heap zones in a project, and even have heap zones within heap zones! `HeapZones` can be make thread safe via the [`NA_THREAD_SAFE_HEAP_ZONE`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_thread_safe_heap_zone) define.
+Another name for the `HeapZone` would be a memory arena. `HeapZones` own blocks of memory allocated on the heap, and are templated with an allocator which manages how that memory is used. You can have multiple heap zones in a project, and even have heap zones within heap zones! `HeapZones` can be made thread safe via the [`NA_THREAD_SAFE_HEAP_ZONE`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_thread_safe_heap_zone) define.
 
 If you try to call `HeapZone::Allocate` directly, you'll notice it takes in an `AllocationInfo` struct. This struct contains the size of the requested allocation and, if [`NA_MEMORY_TAGGING`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_memory_tagging) is defined, its memory tag. In order to avoid errors when `NA_MEMORY_TAGGING` is defined on and off, you can use the handy `NA_MAKE_ALLOCATION_INFO` macro. 
 

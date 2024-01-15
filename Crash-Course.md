@@ -57,7 +57,7 @@ In NabiAllocator, the FreeListAllocator has a memory layout like so:
 The FreeListAllocator is templated with `FreeListAllocatorSettings`. You can use this struct to set the search algorithm and leniency for the allocator. 
 
 ## StackAllocator
-A stack allocator works line a stack! Memory can only be allocated and freed from the top of the stack. It is much less flexible than the free list allocator, but potentially faster in certain situations. 
+A stack allocator works like a stack! Memory can only be allocated and freed from the top of the stack. It is much less flexible than the free list allocator, but potentially faster in certain situations. 
 
 In NabiAllocator, the `StackAllocator` has a memory layout like so:
 * `Payload -> Padding -> BlockPadding Struct -> BlockHeader Struct`

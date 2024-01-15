@@ -44,7 +44,7 @@ All of these functions take the `HeapZoneInfo` struct, which contains the start 
 To test and benchmark your allocator, you can hook into the tests defined in [`AllocatorDefaultTests.cpp`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Inc/Blueprints/AllocatorDefaultTests.h) and [`AllocatorDefaultBenchmarks.cpp`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Inc/Blueprints/AllocatorDefaultBenchmarks.h). An example of there use can be seen in [`FreeListAllocatorTests.cpp`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Src/Fixtures/FreeListAllocatorTests.cpp).
 
 ## FreeListAllocator
-A free list allocator works my maintaining a linked list of all of the free blocks of memory in an arena. When an allocation request comes in, the list is traversed to find a free block of suitable size. I found [this](https://www.youtube.com/watch?v=UTii4dyhR5c) video particularly helpful for understanding how they work.
+A free list allocator works my maintaining a linked list of all of the free blocks of memory in an arena. When an allocation request comes in, the list is traversed to find a free block of suitable size.
 
 The traversal algorithm can be customised to favour speed or space efficiency. 
 * `BestFit`, the default algorithm, will find the block of memory which is the closest to the requested blocks size.

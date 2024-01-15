@@ -31,7 +31,7 @@ The NA_SET_HEAP_ZONE_SCOPE can be used to simplify the creation of a `HeapZoneSc
 # Allocators
 In NabiAllocator, you template a `HeapZone` with an allocator. The `HeapZone` owns a block of memory and the allocator manages the block. All allocators are templated with a settings struct, but if you just want the default behaviour you can use the `Default[AllocatorName]` typedef.
 
-All allocators inherit from `AllocatorBase`. If you want to write your own allocator, that means all you need to do to write your own allocator is inherit from `AllocatorBase` and override the pure virtual `Allocate`, `Free`, `Reset` and `IterateThroughHeapZone` functions. Then you can just template a `HeapZone` with your allocator, and it will work like any of the prebuilt ones. Remember to override the virtual destructor and call the constructor as well.
+All allocators inherit from `AllocatorBase`. If you want to write your own allocator, that means all you need to do to write your own allocator is inherit from `AllocatorBase` and override the pure virtual `Allocate`, `Free`, `Reset`, `IterateThroughHeapZone` and `GetAllocationInfo` functions. Then you can just template a `HeapZone` with your allocator, and it will work like any of the prebuilt ones. Remember to override the virtual destructor and call the constructor as well.
 
 All of these functions take the `HeapZoneInfo` struct, which contains the start and end pointer of the `HeapZone` the allocator is being used with. This can be used, for example, to check if an allocation will exceed the memory in the heap zone.
 
@@ -39,6 +39,7 @@ All of these functions take the `HeapZoneInfo` struct, which contains the start 
 * `Free` takes in the pointer to the memory to free. Note: If the free request comes through the `MemoryCommand` then the pointer will always be valid.
 * `Reset` only takes in the `HeapZoneInfo`. It should reset the allocator and heapzone to its default state.
 * `IterateThroughHeapZone` should return a `std::deque<AllocatorBlockInfo>` of all of the blocks of memory (allocated or free) in the heap zone.
+* `GetAllocationInfo` should return a `AllocatorBlockInfo` for a single block.
 
 To test and benchmark your allocator, you can hook into the tests defined in [`AllocatorDefaultTests.cpp`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Inc/Blueprints/AllocatorDefaultTests.h) and [`AllocatorDefaultBenchmarks.cpp`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Inc/Blueprints/AllocatorDefaultBenchmarks.h). An example of there use can be seen in [`FreeListAllocatorTests.cpp`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Tests/Src/Fixtures/FreeListAllocatorTests.cpp).
 
@@ -70,22 +71,25 @@ Memory tags in NabiAllocator are by default a `u32` (unsigned 32 bit integer). T
 enum class MemoryTag : memoryTag
 {
 	TagOne     = 1u << 1u,
-	TagTwo     = 1u << 2u, 
+	TagTwo     = 1u << 2u,
 	All        = ~0u,
 
-        ENUM_COUNT = 3u
+	ENUM_COUNT = 3u
 };
 
-// Assumes a HeapZone has already been created
-NA_SET_HEAP_ZONE_SCOPE(c_SameZone, type_utils::ToUnderlying(MemoryTag::TagOne)); 
+HeapZone<DefaultFreeListAllocator> heapZone = { HeapZoneBase::c_NoParent, 256u , "HeapZone" };
+NA_SET_HEAP_ZONE_SCOPE(&heapZone, type_utils::ToUnderlying(MemoryTag::TagOne));
 
+auto const& allocator = heapZone.GetAllocator();
+auto const& zoneInfo = heapZone.GetZoneInfo();
+
+int const* const i = new int(1);
+int const* const j = new int(2);
+
+std::deque<AllocatorBlockInfo> const allBlocks = allocator.IterateThroughHeapZone(std::nullopt, zoneInfo);
+AllocatorBlockInfo const iBlock = allocator.GetAllocationInfo(i, zoneInfo);
+
+delete i;
+delete j;
 ```
-
-You can iterate through a _HeapZone_ and retrieve the memory tag information like so:
-
-**TODO: IDEA: HAVE A GetAllocationInfo function on the allocatorbase which for any pointer returns it as an allocationinfo. should just be able to use IterateThroughHeapZoneHelper somehow? just leave a comment next to the function call like 'since adding this functiaonltuy on [date], this function probs itself the bested named.. ;p (i cba to rename it though)
-
-WRITE TEST FOR THIS (default allocator tests?) AND MAKE SURE THE CHANGE IS MIRRORS IN THE SINGLE HEADER
-
-
-THEN we can write the code snippit for this with an example of iterating through the zone AND of getting the info for an indivudal acction**
+Instead of passing in `std::nullopt` to `IterateThroughHeapZone`, you can pass in a `std::function<bool(AllocatorBlockInfo const&)>` which will be called on each block. This is how, for example, the `GetFullMemoryUsage` function works.

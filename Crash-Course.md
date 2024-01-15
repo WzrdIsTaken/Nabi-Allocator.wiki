@@ -92,4 +92,5 @@ AllocatorBlockInfo const iBlock = allocator.GetAllocationInfo(i, zoneInfo);
 delete i;
 delete j;
 ```
-Instead of passing in `std::nullopt` to `IterateThroughHeapZone`, you can pass in a `std::function<bool(AllocatorBlockInfo const&)>` which will be called on each block. This is how, for example, the `GetFullMemoryUsage` function works.
+
+Instead of passing in `std::nullopt` to `IterateThroughHeapZone`, you can pass in a `std::function<bool(AllocatorBlockInfo const&)>` which will be called on each block. This is how, for example, the `GetFullMemoryUsage` function works - you can see a good example of this in the `AllocatorMemoryTagTest`.

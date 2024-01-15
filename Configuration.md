@@ -1,7 +1,7 @@
 # Settings
 Much of NabiAllocator's functionality can be toggled on and off via the defines in [`Config.h`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Config/Inc/Config.h). In the single header, these defines are at the very top of the file.
 
-You should consider toggling `NA_DEBUG`, `NA_TRACK_ALLOCATIONS`, `NA_MEMORY_TAGGING` and all of the testing defines (`NA_[TESTS/BENCHMARKS/WORKFLOWS]`) off in release builds.
+You should consider toggling `NA_DEBUG`, `NA_TRACK_ALLOCATIONS`, `NA_MEMORY_TAGGING` and all of the testing defines (`NA_[TESTS/BENCHMARKS/WORKFLOWS]`) off in release builds. Note: All these defines but `NA_DEBUG` are off by default.
 
 ## NA_OVERRIDE_NEW_DELETE 
 Routes `new` and `delete` calls through NabiAllocator's `MemoryCommand`.

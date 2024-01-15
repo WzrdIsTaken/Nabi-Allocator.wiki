@@ -7,7 +7,7 @@ _Notes:_
 # MemoryCommand
 The memory command is the centre point for NabiAllocator's functionality and allows its different functionality to work together. It is a singleton and can be accessed through `MemoryCommand::Instance`.
 
-However, for the most part you can just leave it be and don't have to worry about it. If [`NA_OVERRIDE_NEW_DELETE`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_override_new_delete) is defined allocations and frees will be automatically routed through it, and `HeapZoneScopes` will automatically push and pop themselves using `RAII`.
+However, for the most part you can just leave it be and don't have to worry about it. If [`NA_OVERRIDE_NEW_DELETE`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_override_new_delete) is defined allocations and frees will be automatically routed through it, and `HeapZoneScopes` will automatically push and pop themselves using RAII.
 
 # UnmanagedHeap
 Custom memory allocation is great, but sometimes you just want to allocate some memory with good old `malloc`. If you do, you can use the `UnmanagedHeap` and call `Allocate` or `Free`. You can access the `UnmanagedHeap` through `MemoryCommand::GetUnmanagedHeap` or use the global `c_UnmanagedHeap` constant.

@@ -89,6 +89,9 @@ int const* const j = new int(2);
 std::deque<AllocatorBlockInfo> const allBlocks = allocator.IterateThroughHeapZone(std::nullopt, zoneInfo);
 AllocatorBlockInfo const iBlock = allocator.GetAllocationInfo(i, zoneInfo);
 
+// Your logic here
+// iBlock.m_MemoryTag...
+
 delete i;
 delete j;
 ```

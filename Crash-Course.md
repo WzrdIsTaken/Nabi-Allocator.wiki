@@ -12,21 +12,47 @@ However, for the most part you can just leave it be and don't have to worry abou
 # UnmanagedHeap
 Custom memory allocation is great, but sometimes you just want to allocate some memory with good old `malloc`. If you do, you can use the `UnmanagedHeap` and call `Allocate` or `Free`. You can access the `UnmanagedHeap` through `MemoryCommand::GetUnmanagedHeap` or use the global `c_UnmanagedHeap` constant.
 
-For example: <br>
-`NA_SET_HEAP_ZONE_SCOPE(&c_UnmanagedHeap, c_NullMemoryTag);` <br>
-`int* i = reinterpret_cast<int*>(MemoryCommand::Instance().GetUnmanagedHeap().Allocate(sizeof(int)));`
+```cpp
+// This is recommended
+NA_SET_HEAP_ZONE_SCOPE(&c_UnmanagedHeap, c_NullMemoryTag); 
+int* i = new int();
+
+// Though you could also do this
+int* j = reinterpret_cast<int*>(MemoryCommand::Instance().GetUnmanagedHeap().Allocate(sizeof(int))); // (or just c_UnmanagedHeap.Allocate...)
+```
 
 # HeapZone
 Another name for the `HeapZone` would be a memory arena. `HeapZones` own blocks of memory allocated on the heap, and are templated with an allocator which manages how that memory is used. You can have multiple heap zones in a project, and even have heap zones within heap zones! `HeapZones` can be make thread safe via the [`NA_THREAD_SAFE_HEAP_ZONE`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_thread_safe_heap_zone) define.
 
-If you call `HeapZone::Allocate` directly, you'll notice it takes in an `AllocationInfo` struct. This struct contains the size of the requested allocation, and if [`NA_MEMORY_TAGGING`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_memory_tagging) is defined its memory tag. In order to avoid errors when NA_MEMORY_TAGGING is defined on and off, you can use the handy `NA_MAKE_ALLOCATION_INFO` macro. 
+If you try to call `HeapZone::Allocate` directly, you'll notice it takes in an `AllocationInfo` struct. This struct contains the size of the requested allocation and, if [`NA_MEMORY_TAGGING`](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_memory_tagging) is defined, its memory tag. In order to avoid errors when `NA_MEMORY_TAGGING` is defined on and off, you can use the handy `NA_MAKE_ALLOCATION_INFO` macro. 
+
+```cpp
+HeapZone<DefaultStackAllocator> parentZone = { HeapZoneBase::c_NoParent, 128, "ParentZone" };
+HeapZone<DefaultFreeListAllocator> childZone = { &parentZone, 64, "ChildZone" };
+
+// If you wanted to allocate to a heap zone directly, you could do something like this:
+void* const allocation = childZone.Allocate(NA_MAKE_ALLOCATION_INFO(4u, c_NullMemoryTag));
+```
 
 # HeapZoneScope
 `HeapZoneScopes` are used to swap between `HeapZones` or change the memory tag. They use RAII, so when a `HeapZoneScope` goes out of scope then it falls back to the previous scope. You can think of it like a stack (because, well, it is!). The `MemoryCommand` manages this stack and uses it to determine which zone to allocate to.
 
-The NA_SET_HEAP_ZONE_SCOPE can be used to simplify the creation of a `HeapZoneScope`. 
+The `NA_SET_HEAP_ZONE_SCOPE` can be used to simplify the creation of a `HeapZoneScope`. 
 
-**TODO: CODE SNIPPIT OF MULTIPLE HEAP ZONE SCOPES IN ACTION**
+```cpp
+HeapZone<DefaultFreeListAllocator> heapZoneOne = { HeapZoneBase::c_NoParent, 64u , "HeapZoneOne" };
+HeapZone<DefaultFreeListAllocator> heapZoneTwo = { HeapZoneBase::c_NoParent, 64u , "HeapZoneTwo" };
+
+{
+	NA_SET_HEAP_ZONE_SCOPE(&heapZoneOne, c_NullMemoryTag);
+	{
+		NA_SET_HEAP_ZONE_SCOPE(&heapZoneTwo, c_NullMemoryTag);
+		// Any allocations here would be handled by heapZoneTwo
+	}
+	// Any allocations here would be handled by heapZoneOne
+}
+// No heap zone is active in this scope
+```
 
 # Allocators
 In NabiAllocator, you template a `HeapZone` with an allocator. The `HeapZone` owns a block of memory and the allocator manages the block. All allocators are templated with a settings struct, but if you just want the default behaviour you can use the `Default[AllocatorName]` typedef.

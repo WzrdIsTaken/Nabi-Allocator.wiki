@@ -85,8 +85,7 @@ The FreeListAllocator is templated with `FreeListAllocatorSettings`. You can use
 ```cpp
 FreeListAllocatorSettings constexpr settings =
 {
-	.m_SearchAlgorithm = SearchAlgorithm::FirstFit,
-	.m_BestFitLeniency = 0u
+	.m_SearchAlgorithm = SearchAlgorithm::FirstFit
 };
 HeapZone<FreeListAllocator<settings>> firstFitFreeListAllocatorHeapZone = ...;
 ```

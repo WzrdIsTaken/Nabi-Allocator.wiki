@@ -33,7 +33,8 @@ Run the workflow tests. Note: tests are implemented with GoogleTest.
 If `NA_BENCHMARKS` is defined, how many times to run each benchmark.
 
 # Debug
-To change the NabiAllocator's asserts and logging, you can override the `NA_ASSERT` and `NA_LOG` macros. If you just want to toggle them off, comment out `NA_DEBUG` (described [above](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_debug)).
-1. Find [`DebugUtils.h`](https://github.com/WzrdIsTaken/Nabi-Allocator/blob/main/NabiAllocator/NabiAllocator/Utils/Inc/DebugUtils.h).
-2. To override the asserts, change the `NA_ASSERT`, `NA_ASSERT_DEFAULT` and `NA_ASSERT_FAIL` macros.
-3. To override logging, change the `NA_LOG` macro.
+To change the NabiAllocator's asserts and logging, you can provide your own implementation for the `NA_ASSERT_DEFINTION` and `NA_LOG_DEFINTION` macros (defined at the top of the single header file). If you just want to toggle them off, comment out `NA_DEBUG` (described [above](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#na_debug)).
+
+If you override `NA_ASSERT_DEFINTION` you will notice there is no condition parameter. This is because internally the condition check happens _before_ `NA_ASSERT_DEFINTION` is called. Therefore, make sure your assert will always fire. Eg: `assert(false)`.
+
+The `message` parameter for both these macros is a `std::string`.

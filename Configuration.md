@@ -8,7 +8,7 @@ Routes `new` and `delete` calls through NabiAllocator's `MemoryCommand`.
 ## NA_DEBUG 
 Enables asserts and logging. If you want to override NabiAllocator's assert and logging macros, see the Debug section [below](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Configuration#debug).
 ## NA_NON_STANDARD_CPP
-Use non standard C++ syntax such as __forceinline. 
+Use non standard C++ syntax such as `__forceinline. `
 ## NA_DEFINE_SHORT_NAMESPACE 
 Defines the namespace alias `na` so you don't have to write out `nabi_allocator` every time.
 ## NA_THREAD_LOCAL_HEAPS

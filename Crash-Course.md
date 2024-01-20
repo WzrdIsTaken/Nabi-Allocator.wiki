@@ -34,7 +34,7 @@ HeapZone<DefaultFreeListAllocator> childZone = { &parentZone, 64, "ChildZone" };
 void* const allocation = childZone.Allocate(NA_MAKE_ALLOCATION_INFO(4u, c_NullMemoryTag));
 ```
 
-Note: Be careful that you don't create a `HeapZone` too big. Your operating system and architecture [may not be able to handle it](https://stackoverflow.com/questions/181050/can-you-allocate-a-very-large-single-chunk-of-memory-4gb-in-c-or-c). Under the hood a `HeapZone` uses `malloc` and `free` to manage its memory.
+Note: Be careful that you don't create a `HeapZone` too big. Your operating system or architecture [may not be able to handle it](https://stackoverflow.com/questions/181050/can-you-allocate-a-very-large-single-chunk-of-memory-4gb-in-c-or-c). Under the hood a `HeapZone` uses `malloc` and `free` to manage its memory.
 
 # HeapZoneScope
 `HeapZoneScopes` are used to swap between `HeapZones` or change the memory tag. They use RAII, so when a `HeapZoneScope` goes out of scope then it falls back to the previous scope. You can think of it like a stack (because, well, it is!). The `MemoryCommand` manages this stack and uses it to determine which zone to allocate to.

@@ -6,7 +6,7 @@ The allocator has been recorded to increase application performance by up to 12%
 
 NabiAllocator is simple to use, but access to more complex functionality such as memory tagging is at your fingertips. Furthermore, NabiAllocator promotes memory safety - so no more hidden memory leaks. 
 
-To see more of NabiAllocator features and get it setup in your project, see the [Setup](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/.Setup) and [Crash Course](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Crash-Course) pages.
+To see more of NabiAllocator's features and get it setup in your project, see the [Setup](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/.Setup) and [Crash Course](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Crash-Course) pages.
 
 To learn more about NabiAllocator (as well as custom memory allocation in general) and see the source of the statistics referenced above, please see the [supporting paper](https://youtu.be/skRN9ZZ1XyU?feature=shared) in this repository. 
 

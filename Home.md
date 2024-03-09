@@ -8,4 +8,5 @@ NabiAllocator is simple to use, but access to more complex functionality such as
 
 To learn more about NabiAllocator and get it setup in your project, see the [Setup](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/.Setup) and [Crash Course](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Crash-Course) pages.
 
+To read more about NabiAllocator and see the source of the statistics referenced above, please see the supporting paper in this repository. 
 

@@ -8,5 +8,5 @@ NabiAllocator is simple to use, but access to more complex functionality such as
 
 To see more of NabiAllocator's features and get it setup in your project, check out the the [Setup](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/.Setup) and [Crash Course](https://github.com/WzrdIsTaken/Nabi-Allocator/wiki/Crash-Course) pages.
 
-To learn more about NabiAllocator (as well as custom memory allocation in general) and see the source of the statistics referenced above, you can read the [supporting paper](https://youtu.be/skRN9ZZ1XyU?feature=shared) in this repository. 
+To learn more about NabiAllocator (as well as custom memory allocation in general) check out the project's [showcase video](https://youtu.be/K93LopL6djA). 
 
